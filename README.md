@@ -40,23 +40,6 @@ Options: `--layer n`, `--face n`, `--level n`, `--channel rgb|rgba|r|g|b|a`,
 `--view image|overview|lit|diff`, `--tile`, `--compare file`, `--size WxH`,
 `--screenshot out.png`.
 
-## The window
-
-- **Toolbar**: layer tabs (named from `three.layers`, such as "0 basecolor +
-  height"), cubemap faces, the mip slider, the channel buttons (A on a
-  basecolor + height layer reads "height"), Tile 3×3, and Image | Lit | Diff
-  when the file offers them.
-- **Panes**: Image, Info and Overview are tabs every pane offers. Right-click a
-  pane to split or close it, the Blender way.
-- **Canvas**: the wheel zooms at the pointer, a drag pans. Past 1:1 texels are
-  drawn square. A see-through texel shows a checkerboard in RGBA.
-- **Overview**: every layer and face as colour and as alpha; click one to open it.
-- **Lit**: a flat patch shaded from basecolor, normal and roughness. Drag with
-  L held to move the light.
-- **Diff**: the absolute difference, ×8, and PSNR per channel in the status
-  line and the info panel.
-- **Status line**: the texel under the pointer, as bytes and as 0–1 values.
-
 ## Shortcuts
 
 | Key | Does |
