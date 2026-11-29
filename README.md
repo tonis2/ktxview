@@ -6,10 +6,6 @@ metadata; every layer, face and mip level; each channel on its own, named from
 the file's `three.layers` entry; a 3×3 tile to check seams; a lit preview of a
 packed material; and the difference against another file.
 
-Everything is decoded on the CPU to RGBA8 with `ktx.c3l` and drawn with `cui`,
-so what you see is what the file stores: sRGB colour looks right and data maps
-show their raw values.
-
 ## Download
 
 The newest release, for each platform:
