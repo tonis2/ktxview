@@ -14,6 +14,10 @@ The newest release, for each platform:
 - Windows: [ktxview-windows-x64.zip](https://github.com/tonis2/ktxview/releases/download/latest/ktxview-windows-x64.zip), a portable folder; run `ktxview.exe`
 - macOS 26+ on Apple Silicon: [ktxview-macos-arm64.dmg](https://github.com/tonis2/ktxview/releases/download/latest/ktxview-macos-arm64.dmg). It is not notarized, so open it the first time with right-click › Open.
 
+
+<img width="2366" height="1486" alt="ktxview" src="https://github.com/user-attachments/assets/adc61fda-4751-42da-b799-1ebec571a563" />
+
+
 ## Build
 
 ```sh
