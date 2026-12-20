@@ -36,6 +36,22 @@ build/ktxview --compare reference.png texture.ktx2
 build/ktxview --view lit --screenshot lit.png material.ktx2   # render, save, quit
 ```
 
+### Pack PNG/JPEG to KTX2
+
+```sh
+build/ktxview formats
+build/ktxview pack --format bc7-srgb --mipmap -o albedo.ktx2 albedo.png
+build/ktxview pack --format bc5 --normal-map --mipmap -o normal.ktx2 normal.png
+build/ktxview pack --cube --format bc7-srgb -o env.ktx2 px.png nx.png py.png ny.png pz.png nz.png
+build/ktxview pack --format uastc-linear --mipmap --srgb-layers 0 --normal-layers 1 \
+    --kv "three.layers=srgb rgb=basecolor a=height; linear rgb=normal a=roughness" \
+    -o material.ktx2 color_height.png normal_roughness.png
+```
+
+Run `ktxview pack --help` for all packing options (`--format`, `--mipmap`,
+`--normal-map`, `--srgb-layers`, `--normal-layers`, `--kv`, `--cube`,
+`--quality`, `--effort`, `--zstd`, `--zlib`, `--raw`, `-o`).
+
 Files also open from **File › Open** (Ctrl+O), **Recent**, and by dropping one
 on the window (Wayland only). The recent list is kept in
 `~/.config/ktxview/recent`.

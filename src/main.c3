@@ -3,10 +3,12 @@
 
  `ktxview [options] [file.ktx2]` opens a window on the file. The options pick
  what to show first; `--screenshot out.png` renders that, saves it and quits,
- which is how the viewer is checked from a script.
+ which is how the viewer is checked from a script. `ktxview pack` encodes
+ PNG/JPEG images to a `.ktx2` without opening a window, and `ktxview formats`
+ lists the pack formats.
 *>
 module ktxview;
-import ktxview::app, ktxview::ui, ktxview::layers;
+import ktxview::app, ktxview::ui, ktxview::layers, ktxview::pack;
 import cui, cui::vulkan;
 import std::io, std::io::path;
 import std::math;
@@ -14,6 +16,12 @@ import std::os::env;
 import std::core::string;
 
 const String USAGE = `usage: ktxview [options] [file.ktx2]
+       ktxview pack [options] -o <output.ktx2> <input.png|jpg> [more inputs]
+       ktxview formats
+
+commands:
+  pack                 pack PNG/JPEG images into a .ktx2 (see 'ktxview pack --help')
+  formats              list encodable pack formats
 
 options:
   --layer <n>          start on this array layer
@@ -197,6 +205,12 @@ fn String recent_file()
 
 fn int main(String[] args)
 {
+	if (args.len > 1 && args[1] == "pack") return pack::run(args[2..]);
+	if (args.len > 1 && args[1] == "formats")
+	{
+		pack::print_formats();
+		return 0;
+	}
 	Options? parsed = parse_args(args);
 	if (catch parsed)
 	{
